@@ -1,5 +1,5 @@
 
-```markdown
+
 # 🐘 DatabaseWrapper (PostgreSQL for Python)
 
 A lightweight Python wrapper class for PostgreSQL built on top of `psycopg2`. 
@@ -13,6 +13,7 @@ Writing raw SQL strings in Python can lead to messy code, SQL injection vulnerab
 **DatabaseWrapper** provides a middle ground. It maps Python classes to database tables and methods to SQL queries, offering the speed of raw `psycopg2` with the clean syntax of object-oriented programming.
 
 ### Before (Raw psycopg2):
+
 ```python
 import psycopg2
 conn = psycopg2.connect("dbname=test user=postgres password=secret")
@@ -67,5 +68,3 @@ This was originally built as a lightweight abstraction tool. If you have ideas f
 *   GitHub: [github.com/fedIce](https://github.com/fedIce)
 
 *Happy Hacking! ;)*
-```
-
