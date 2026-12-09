@@ -30,6 +30,93 @@ user = User(name="John", email="john@example.com")
 user.save() # Handled in one line
 ```
 
+## 🚀 Example Usage
+
+Here is how you can use the wrapper to handle standard database operations in your application. 
+
+### 1. Setup & Creating a Record (Create)
+Instead of writing out `INSERT INTO` statements, you simply instantiate the object and call a method.
+
+```python
+from app.Users.user import User
+
+# Create a new user instance
+new_user = User(
+    first_name="Chinonso", 
+    last_name="Amadi", 
+    email="freedom@example.com"
+)
+```
+
+# Save to database in one line
+new_user.save() 
+print(f"User created with ID: {new_user.id}")
+2. Querying Data (Read)
+Retrieve data using clean class methods instead of writing SELECT * FROM ... WHERE ....
+
+```python
+from app.Users.user import User
+```
+
+# Find a specific user by ID
+```python
+user = User.get_by_id(1)
+print(f"Found user: {user.first_name} {user.last_name}")
+```
+# Find a user by email
+```python
+user_by_email = User.get_by_email("freedom@example.com")
+```
+
+# Get all users (returns a list of User objects)
+```python
+all_users = User.all()
+for u in all_users:
+    print(u.email)
+```
+3. Updating a Record (Update)
+Modify the object's attributes and call .save() again. The wrapper intelligently handles whether it needs to run an UPDATE or an INSERT.
+
+```python
+from app.Users.user import User
+
+user = User.get_by_id(1)
+```
+
+# Change an attribute
+```python
+user.last_name = "Amadi-Freedom"
+```
+
+# Save changes to the database
+```python
+user.save() 
+print("User updated successfully.")
+4. Deleting a Record (Delete)
+Remove records cleanly without writing DELETE FROM queries.
+```
+
+```python
+from app.Users.user import User
+user = User.get_by_id(1)
+
+
+if user:
+    user.delete()
+    print("User removed from the database.")
+```
+
+5. Custom Queries (If you still need raw SQL)
+If you need to run a complex join or a custom query, you can still access the raw database interface.
+
+```python
+from core.Database.Interface import DatabaseInterface
+
+db = DatabaseInterface()
+results = db.execute_raw("SELECT COUNT(*) FROM users WHERE active = %s", (True,))
+print(f"Total active users: {results[0][0]}")
+```
+
 ## 🏗️ Architecture
 
 The project is structured to separate core database logic from specific use cases:
