@@ -49,10 +49,12 @@ new_user = User(
 ```
 
 # Save to database in one line
+```python
 new_user.save() 
 print(f"User created with ID: {new_user.id}")
+```
 2. Querying Data (Read)
-Retrieve data using clean class methods instead of writing SELECT * FROM ... WHERE ....
+Retrieve data using clean class methods instead of writing ```python SELECT * FROM ... WHERE ....```
 
 ```python
 from app.Users.user import User
